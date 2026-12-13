@@ -1,0 +1,267 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f24">
+<title>A little universe, just for you</title>
+<style>
+:root{color-scheme:dark;--ink:#513443;--rose:#924d65;--paper:#f6e4e5;--muted:#8a6573;--cream:#f5e7d5}
+*{box-sizing:border-box}body{margin:0;background:#100f24;color:var(--cream);font-family:Arial,sans-serif;min-height:100svh;overflow-x:hidden}button{font:inherit;cursor:pointer}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #bd8e54;outline-offset:5px}button:disabled{cursor:default;opacity:.6}[hidden]{display:none!important}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 15% 90%,#49314c70,transparent 55%),radial-gradient(ellipse at 85% 30%,#38345155,transparent 50%);z-index:-1}.star{position:absolute;width:2px;height:2px;background:#fff4d7;border-radius:50%;animation:twinkle 4s ease-in-out infinite alternate;box-shadow:0 0 5px #fff5}.moon{position:absolute;right:9%;top:12%;width:70px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff9e9,#ddcbae);box-shadow:0 0 45px #f3d4a12a,0 0 100px #f3d4a118}.orbit{position:absolute;border:1px solid #e8c8ad0b;width:90vw;height:90vw;max-width:1250px;max-height:1250px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}.orbit:after{content:'';position:absolute;inset:10%;border:1px solid #e8c8ad09;border-radius:50%}
+header{height:94px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,6vw,90px);gap:15px}.brand{font-family:Georgia,serif;font-size:20px;letter-spacing:.5px}.brand span{color:#d5b289;padding-right:12px}.header-note,.eyebrow,.chapter-label{font-size:10px;text-transform:uppercase;letter-spacing:3px}.header-note{color:#b3a4b8}
+main{min-height:calc(100svh - 168px);display:flex;align-items:center;justify-content:center;padding:30px 20px 45px}.journey{width:min(660px,100%);position:relative}.chapter-label{text-align:center;color:#c4acb8;margin:0 0 20px}.card{position:relative;background:linear-gradient(145deg,#faeded,#efd4da);color:var(--ink);border:1px solid #fff5;border-radius:26px;padding:clamp(26px,5vw,52px);box-shadow:0 24px 100px #0005,0 0 0 8px #f5dde503;min-height:400px;text-align:center;animation:arrive .55s ease both}.card:before,.card:after{position:absolute;color:#b78860;content:'✧';font-size:21px;top:20px;left:24px}.card:after{top:auto;left:auto;bottom:20px;right:24px}.eyebrow{color:var(--muted);margin:15px 0 20px;font-size:9px}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:normal;line-height:1.14;letter-spacing:-1.5px;margin:14px 0 20px;font-size:clamp(34px,6vw,51px)}h1 em,h2 em{color:var(--rose);font-weight:normal}p{font-size:15px;line-height:1.8;margin:12px auto;max-width:450px;color:#795a68}.symbol{font:38px Georgia,serif;color:#a96f7b;margin:10px 0 20px}.small{font-size:11px;color:var(--muted)}.button{border:1px solid transparent;border-radius:99px;background:var(--rose);color:#fff6f3;padding:14px 25px;font-size:12px;letter-spacing:.4px;box-shadow:0 5px 16px #924d6518;transition:background .2s,transform .2s;min-height:44px}.button:hover{background:#773a51;transform:translateY(-2px)}.button.secondary{color:var(--rose);border-color:#bd8d9c66;background:transparent;box-shadow:none}.button.secondary:hover{background:#fff4}.actions{display:flex;justify-content:center;gap:12px;margin:25px 0 5px;align-items:center;flex-wrap:wrap}.choice-area{height:100px;position:relative;margin-top:24px;display:flex;justify-content:center;align-items:flex-start;gap:12px}.choice-area .no{transition:background .2s;position:relative}.nav{display:flex;justify-content:space-between;align-items:center;margin-top:23px;gap:16px}.back{color:#bca8b8;background:none;border:0;font-size:11px;min-width:72px;min-height:44px;padding:10px 0;text-align:left}.dots{display:flex;gap:7px}.dot{height:5px;width:5px;background:#756274;border-radius:50%}.dot.active{background:#efd0b0;width:20px;border-radius:5px}.count{font-size:10px;letter-spacing:2px;color:#bca8b8;min-width:72px;text-align:right}footer{text-align:center;font:italic 12px Georgia,serif;color:#ac96a6;padding:10px 20px 28px}.photo{width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;margin:24px auto 18px;box-shadow:0 8px 24px #56344115}.unicorn{height:180px;object-fit:contain;filter:drop-shadow(0 5px 20px #997ec555);animation:float 4s ease-in-out infinite}.eye-reveal{border:1px solid #c594a366;border-radius:16px;background:#fff3;width:100%;min-height:180px;padding:22px;color:var(--rose);margin:18px 0;transition:background .3s}.eye-reveal:hover{background:#fff7}.eye-reveal img{max-width:100%;max-height:210px;border-radius:12px}.eye-icon{font:56px Georgia,serif;display:block}.eye-detail{font:italic 24px Georgia,serif}.letter-card{padding-bottom:28px}.letter{max-height:min(43svh,360px);overflow-y:auto;text-align:left;border-top:1px solid #c496a444;border-bottom:1px solid #c496a444;padding:8px 15px 16px;margin-top:22px;scrollbar-width:thin;scrollbar-color:#b98397 transparent}.letter p{font-family:Georgia,serif;font-size:17px;line-height:1.85;color:#614451}.letter .salutation{font-style:italic;color:var(--rose);font-size:23px}.heart{width:64px;height:60px;margin:12px auto;display:block;overflow:visible}.heart path{fill:none;stroke:#b16480;stroke-width:1.5;stroke-dasharray:2 4}.heart.drawing{animation:arrive 1.2s both}.heart.pumping{animation:pump 1.6s infinite}.letter-actions{margin-top:18px}.spell-icon{font-size:48px;color:#a77f58;display:block;margin:12px}.spell-status{min-height:27px;font-size:12px;color:var(--rose)}
+.finale{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;background:radial-gradient(ellipse,#33223bed,#100f24f5);text-align:center}.finale h2{color:#f1d1df;font-size:clamp(46px,9vw,100px);margin:8px 0 20px;text-shadow:0 0 40px #e5a1cc44}.final-photo{width:min(440px,78vw);height:min(44svh,400px);object-fit:contain;border-radius:18px;filter:drop-shadow(0 0 25px #a4d8ef66)}.finale .eyebrow{color:#d2b1c4}.finale p{color:#d5c0d0}.finale .button{margin-top:18px}.final-copy{opacity:0;transition:opacity 1.2s}.finale.ready .final-copy{opacity:1}.particle{position:fixed;pointer-events:none;width:4px;height:4px;border-radius:50%;background:#e6b9ce;z-index:12}.rainbow{position:absolute;top:75%;left:-25%;width:130px;height:2px;background:linear-gradient(90deg,transparent,#d0a5ca,#b0c4e6,#e3c798,transparent);opacity:.35;transform:rotate(-20deg);animation:shoot 16s linear infinite}
+@keyframes twinkle{from{opacity:.2}to{opacity:.85}}@keyframes arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@keyframes float{50%{transform:translateY(-9px)}}@keyframes pump{35%{transform:scale(1.12)}55%{transform:scale(1)}}@keyframes shoot{0%,65%{left:-25%;opacity:0}70%{opacity:.4}90%,100%{left:120%;top:30%;opacity:0}}
+@media(max-width:600px){header{height:72px}.brand{font-size:17px}.header-note{display:none}main{min-height:calc(100svh - 130px);padding-top:20px}.card{min-height:380px;border-radius:20px}.moon{width:44px;top:85px;right:6%}.chapter-label{font-size:8px}.photo{height:180px}.letter p{font-size:16px}.finale h2{letter-spacing:-2px}.nav{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Local images: preserve their proportions inside each card. */
+.card{min-width:0}h1,h2{overflow-wrap:anywhere}
+.card .photo{display:block;width:100%;height:auto;max-width:100%;max-height:280px;object-fit:contain;object-position:center;margin:24px auto 18px;border-radius:12px}
+.card .unicorn{width:min(100%,360px);height:auto;max-height:220px;box-shadow:none}
+.eye-reveal{overflow:hidden;min-width:0}
+#eyeResult{display:block;width:100%}
+.eye-reveal img{display:block;width:100%;height:auto;max-width:100%;max-height:300px;object-fit:contain;object-position:center;margin:0 auto;border-radius:12px}
+.final-photo{flex-shrink:1;min-height:0;width:min(520px,100%);height:auto;max-height:44svh;object-fit:contain}
+.finale{overflow-y:auto}.final-copy{flex-shrink:0}.finale h2{font-size:clamp(32px,7vw,72px)}
+@media(max-width:600px){.card .photo{max-height:230px}.card .unicorn{max-height:180px}.eye-reveal{padding:12px}.eye-reveal img{max-height:240px}}
+
+/* Optional mobile welcome; desktop opens the normal website. */
+#mobileWelcome{color-scheme:light;position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 36px));max-height:calc(100svh - 36px);overflow:auto;border:1px solid #fff5;border-radius:24px;padding:36px 26px;background:linear-gradient(145deg,#faeded,#efd4da);color:var(--ink);text-align:center;box-shadow:0 24px 100px #0008}
+#mobileWelcome::backdrop{background:#100f24f5}
+#mobileWelcome h2{font-size:clamp(30px,8vw,40px);margin-top:12px}
+#mobileWelcome p{font-size:15px;line-height:1.7}
+#mobileWelcome .symbol{margin-bottom:12px}
+#mobileWelcome .button{margin-top:18px;width:100%}
+html.mobile-welcome-open{overflow:hidden}
+
+/* Moonlit magic: ambient motion and a blue-silver spell reveal. */
+body{isolation:isolate}.sky{z-index:-1}
+.moon{background:radial-gradient(circle at 32% 28%,#fff,#ecf7ff 52%,#b9d9f4);box-shadow:0 0 22px #fff9,0 0 65px #b6dcff88,0 0 135px #92bfff44;animation:moonBreathe 5s ease-in-out infinite alternate}
+.moon:before,.moon:after{content:'';position:absolute;inset:-22%;border-radius:50%;border:1px solid #d4eaff22;box-shadow:0 0 38px #c4e4ff22}.moon:after{inset:-55%;border-color:#d4eaff0c}
+.star{width:var(--size,2px);height:var(--size,2px);background:#effaff;animation:starFlicker var(--twinkle,4s) ease-in-out infinite;box-shadow:0 0 5px #d4efffcc,0 0 12px #9dcaff77;transition:filter 1.2s}
+body.eyes-magic .star{animation-name:starBright;filter:drop-shadow(0 0 5px #b8efff);box-shadow:0 0 8px #fff,0 0 20px #8ee7ff,0 0 34px #b9b3ff}
+body.eyes-magic .moon{box-shadow:0 0 30px #fff,0 0 95px #a8e6ff99,0 0 190px #c8aaff66}
+.unicorn-flight{position:absolute;top:var(--lane);left:-230px;width:clamp(90px,13vw,180px);opacity:0;animation:unicornPass var(--travel) linear infinite;animation-delay:var(--start);will-change:transform;pointer-events:none}
+.unicorn-flight.reverse{left:auto;right:-230px;animation-name:unicornReturn}
+.unicorn-flight{mix-blend-mode:screen;mask-image:radial-gradient(ellipse,black 30%,transparent 73%);-webkit-mask-image:radial-gradient(ellipse,black 30%,transparent 73%)}
+.unicorn-flight img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 14px #8deaff);opacity:.7}
+.unicorn-flight.reverse img{transform:scaleX(-1)}
+.unicorn-flight:before{content:'';position:absolute;right:60%;top:60%;width:180px;height:24px;border-radius:50%;background:linear-gradient(90deg,transparent,#9feeff33,#ecd4ff66);filter:blur(9px)}
+.unicorn-flight.reverse:before{right:auto;left:60%;transform:scaleX(-1)}
+body.spell-scene main,body.spell-scene header,body.spell-scene footer{opacity:0;pointer-events:none}
+.finale{background:radial-gradient(ellipse at 50% 65%,#09365870,#02091830);isolation:isolate}
+.finale:before,.finale:after{content:'';position:absolute;inset:12% -30%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 35% 50%,#75ddff25,transparent 46%),radial-gradient(ellipse at 70% 55%,#aad9ff28,transparent 40%);filter:blur(25px);animation:spiritMist 9s ease-in-out infinite alternate}
+.finale:after{animation-delay:-4s;transform:rotate(25deg);opacity:.6}
+.final-photo{position:relative;z-index:2;filter:drop-shadow(0 0 18px #d5faffaa) drop-shadow(0 0 48px #70ceff88)}
+.final-copy{position:relative;z-index:2}.finale h2{color:#e3f7ff;text-shadow:0 0 22px #b7eaffaa,0 0 60px #67caff88}
+#spellCanvas{position:fixed;inset:0;z-index:11;width:100%;height:100%;pointer-events:none}
+#spellMoon{position:fixed;z-index:12;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff,#d5f4ff 55%,#91d4ff);box-shadow:0 0 28px #fff,0 0 75px #94e5ff,0 0 160px #52aaff88;animation:moonBreathe 2.8s ease-in-out infinite alternate}
+.finale{z-index:13}#spellCanvas{z-index:14}.finale .final-copy,.finale .final-photo{z-index:2}
+@keyframes moonBreathe{from{filter:brightness(1);transform:scale(1)}to{filter:brightness(1.18);transform:scale(1.035)}}
+@keyframes starFlicker{0%,100%{opacity:.18;transform:scale(.7)}24%{opacity:.65}48%{opacity:1;transform:scale(1.2)}72%{opacity:.32}}
+@keyframes starBright{0%,100%{opacity:.45;transform:scale(1)}32%{opacity:1;transform:scale(1.8)}68%{opacity:.65;transform:scale(1.2)}}
+@keyframes unicornPass{0%{transform:translate(0,15px);opacity:0}8%,88%{opacity:.32}50%{transform:translate(calc(50vw + 230px),-22px)}100%{transform:translate(calc(100vw + 460px),10px);opacity:0}}
+@keyframes unicornReturn{0%{transform:translate(0,-10px);opacity:0}8%,88%{opacity:.25}50%{transform:translate(calc(-50vw - 230px),20px)}100%{transform:translate(calc(-100vw - 460px),-15px);opacity:0}}
+@keyframes spiritMist{from{transform:translate(-3%,5%) rotate(-12deg) scale(.9)}to{transform:translate(4%,-6%) rotate(10deg) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.unicorn-flight,#spellCanvas{display:none!important}.star{opacity:.65!important}.moon{animation:none!important}}
+
+.finale{overflow-x:hidden}.finale:before,.finale:after{position:fixed;inset:0;transform:none}
+@keyframes spiritMist{from{opacity:.35;filter:blur(25px)}to{opacity:.85;filter:blur(40px)}}
+
+
+.music-bar{position:relative;z-index:15;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;width:min(580px,calc(100% - 40px));margin:0 auto 24px;padding:12px 18px;background:#19172aeb;border:1px solid #dfbdcd44;border-radius:18px;color:#f8e5ec;font-size:12px}
+.music-toggle{background:#e8c4c4;color:#513443;border:0;border-radius:20px;padding:10px 16px;min-height:44px;font-size:12px}
+.music-volume{display:flex;align-items:center;gap:8px}.music-volume input{width:90px;accent-color:#e8c4c4}.music-status{flex-basis:100%;text-align:center;color:#d6c4d0;font-size:11px}
+body.spell-scene .music-bar{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);margin:0;width:max-content;max-width:calc(100% - 24px)}
+
+
+.flower-fall{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.flower-petal{position:absolute;top:-70px;left:var(--left);font-size:var(--size);opacity:0;filter:drop-shadow(0 3px 5px #c9799133);animation:petalFall var(--duration) linear var(--delay) both}
+@keyframes petalFall{0%{opacity:0;transform:translate(0,-40px) rotate(0)}10%{opacity:.75}85%{opacity:.65}100%{opacity:0;transform:translate(var(--drift),calc(100svh + 120px)) rotate(var(--spin))}}
+@media(prefers-reduced-motion:reduce){.flower-fall{display:none}}
+.flower-petal{width:var(--size);height:var(--size)}.flower-petal svg{display:block;width:100%;height:100%}
+
+.flower-name-scene{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#171329ed 0%,#171329c9 40%,#17132930 80%);animation:arrive 1s ease both}
+.flower-name-word{position:relative;width:min(90vw,780px);aspect-ratio:29 / 7;filter:drop-shadow(0 0 12px #f9b3d14d)}
+.flower-letter-piece{position:absolute;width:3.4%;aspect-ratio:1;transform-origin:center;filter:drop-shadow(0 1px 2px #6d344277)}
+.flower-letter-piece svg{display:block;width:100%;height:100%;overflow:visible}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="orbit"></div><div class="moon" id="moon"></div><div class="rainbow"></div></div>
+<header><div class="brand"><span>✦</span></div><div class="header-note">Beauiful than moon!!! she is</div></header>
+<main><div class="journey">
+<p class="chapter-label" id="chapter">You don't need  vibe...YOU are VIBE</p>
+<section class="card" id="page1" aria-labelledby="title1">
+<div class="symbol" aria-hidden="true">♡</div><div class="eyebrow">Made with a little courage & a lot of love</div>
+<h1 id="title1" tabindex="-1">ARDRA Aravind Aravinddakshanapillai Leeja<br><em>my little kuttumani</em></h1>
+<p>This is a tiny glimpse of how much you mean to me.<br>Will you stay for a little while?</p>
+<div class="choice-area" id="choices"><button class="button" data-next="2">Ofcourse ♡</button><button class="button secondary no" id="noBtn">Nothanks</button></div>
+<p class="small" id="noHint" aria-live="polite">very special person.</p>
+</section>
+<section class="card" id="page2" hidden aria-labelledby="title2"><div class="eyebrow">Brainy and Beauty</div><div class="symbol" aria-hidden="true">✧</div><h2 id="title2" tabindex="-1">Funny what<br><em>stays with you.</em></h2><p> voice....  laugh... Thoughts.... Everything is so unique about you and special.</p><p>#FunFact --- Eyes are the only organ in the body that never grow as you age. They're the same size from the day you're born.<br></p><div class="actions"><button class="button" data-next="3">Next →</button></div></section>
+<section class="card" id="page3" hidden aria-labelledby="title3"><div class="eyebrow"></div><h2 id="title3" tabindex="-1">There was <em>Diana.</em></h2><p>I never thought I'd like another's eyes more than hers.</p><img class="photo" src="diana.jpg" alt="Diana’s eyes"><p>But then, I was wrong.</p><div class="actions"><button class="button" data-next="4">There's more →</button></div></section>
+<section class="card" id="page4" hidden aria-labelledby="title4"><div class="eyebrow">A very close second?</div><h2 id="title4" tabindex="-1"> her eyes tell a lot..they are beautiful and depth...<em>yet my second favourite after Diana</em></h2><img class="photo" src="emma.png" alt="Another beautiful pair of eyes"><p></p><div class="actions"><button class="button" data-next="5">Next →</button></div></section>
+<section class="card" id="page5" hidden aria-labelledby="title5"><div class="eyebrow">A small intermission</div><h2 id="title5" tabindex="-1">A little <em>magical presence.</em></h2><img class="photo unicorn" src="unicorn.png" alt="A magical unicorn"><p><br></p><div class="actions"><button class="button" data-next="6">where did we stop? →</button></div></section>
+<section class="card" id="page6" hidden aria-labelledby="title6"><div class="eyebrow">No comparison, really</div><h2 id="title6" tabindex="-1">You have in them both <em>sun & moon .</em></h2><p>My favourite view in the whole universe. Changed all my opinionsss</p><button class="eye-reveal" id="eyeReveal" aria-expanded="false"><span id="eyePrompt"><span class="eye-icon" aria-hidden="true">✧</span>Tap to reveal</span><span id="eyeResult" hidden><img id="herEyes" src="her_eyes.jpg" alt="Your eyes" hidden><span id="eyePlaceholder" class="eye-detail">Your photo belongs here ♡<br><span class="small">Add her_eyes.jpg beside this file.</span></span></span></button><div class="actions"><button class="button" data-next="7">Something from the heart →</button></div></section>
+<section class="card letter-card" id="page7" hidden aria-labelledby="title7"><div class="eyebrow">Somethings I wanted to say but didn't get chance too and couldn't too</div><h2 id="title7" tabindex="-1">No one is perfect <em>But you are close to it.</em></h2><p id="letterIntro">Some could be pointless or stupid.I will be here after yoou finish it.. and you aren't obligated for any response...okay</p><div id="heartWrap" hidden><svg class="heart" id="heart" viewBox="0 0 64 60" aria-hidden="true"><path d="M32 54 C25 47 4 32 4 18 C4 1 25 0 32 15 C39 0 60 1 60 18 C60 32 39 47 32 54Z"/></svg></div><div class="actions"><button class="button" id="readBtn" aria-expanded="false" aria-controls="letter">Open letter ♡</button></div>
+<div class="letter" id="letter" hidden tabindex="0" aria-label="Personal letter"><p class="salutation">Dear Ardra,</p><p>
+I hope this brings smile to your face.
+I dont know where to start or how to start..let me start from the first time I saw you..
+I still remember first time when u came to introduce yourself..saying I am ardra aravind..and there I was with my terrible sense of humor...then this person saying work on your sense of humor.. that moment I felt two things at a time... admiring her straightforwardness... and also felt what the hell...then I heard your tales of never being afraid to say right things and what you think and your non hesitant responses... they are amazing.. I am actually not that open person myself ,just a listener...u saying all these things about u and ur likes,dislikes what u love..I wondered how can a person be so confident and trusting and so innocent and child honest..she is talking with a childheart... and then she answers all the questions I ask in person..never hesitates.. I wished I could be like you...open and trusting...even before liking you...then she asked me to write her a letter...and I remember thinking I dont think I would ever write for another person..but here I am writing to  one of the most wonderful person I have ever known.. you are not just 10/10 woman..you are what people can wish on 11:11...sure mine. then you showed me your long hair photos and college photos..old photos and they lead to same destination..the more I got know about you..the more u were in my mind..and more I ...I may not know everything about you but I always love knowing more about who you are..uk every room brightens with your presence.. you have such a contagious energy and vibe..you make it comfortable for people to be friends with you... I didnt see a person like that before.. you are one of a kind...sometimes when u are not looking I look at you and wonder how can someone like this exist in real world..so fictional...like the best poem in the history of poetry...you aren't a poem actually.. u are a muse... and artist actually and an artist who is a muse tooo .u are one of the reason to show why poetry is important...lucky me existing in a world were she  is there and  that to I know her...out of syllabus,never thought I would get that privilege and I still wonder if it's a dream..no way she wants to be friends with me...the way she sees the world..the way her mind works..the  way she cares..the way she set her boundaries.. the way she laughs..the way her kindness resonates ....or else who in this world thinks ordering food to railway station is a burden to that delivery person....u r the second person in my entire life and history of swiggy and zomato to say that..that innocence and kindness..simply wooww...you compliment women you dont know, I believe there is more out there for you...you make people feel home... I often get inspired from you..to be like you ,think like you ,feel like  you...but never admitted though as always I dont know why... I want to say and but i keep things to myself.... I usually am afraid of people who I love and no other...I  actually cared too much of losing you and kept many  things to myself... then I realised that is what we should do fight together and with each other, gossip each other ,misunderstand and then explanations and then get to know..understand each other.... I would do things differently if I have another chance..maybe and u made me realise the side of me which I didnt know...maybe thats what muses do.... evvverytime I talk to u it will be like first time and that exxitment where I can forget the world ..and  everytime I see you...the feel u get seeing an ocean... you know what surprises me i can imagine how many struggles u went through..and going through ..actulally no I cant even imagine... with these many things in your mind u still manage to laugh, take care and never lost ur kindness.. it is actully okay to feel not alright ..but u never let it...and u faced everything yourself.. it is not a good quality to lift everythiing by urself  though..you didnt let the storms make u bitter..even though it would have been perfectly reasonable if u were u will always have my respect for it..not that u should face it alone its actually unfair u struggle alone....just so u know u need not go through anything alone..u always have a choice if u want to with me and even if u dont want too also.. it is not so easy to cry ..it takes lot of strength to show that side... u r indeed strong woman...I always wonder were u this wonderfull from childhood or did u get it in your teen yrs...I hear people say they can talk to someone for whole day and still want to talk..I used to think that is rubbish but I now can say i can talk to u and listen to u for a week still wont have enough..you are my people.... people in my life who knows me will know you too.You are so perfect for having a casual converation,meanigful one, mindless one ,deep ones, naughty ones and hypotheticals..I dont know how u do that.. uk I want to say why  I love you.. maybe because u are smart,kind,beautiful, perfect or crazy one but I know they are Not any of those reasons.... I love even your name...ardra...things that are related with u ..so even if  u didnt have any of those qualities..if u were..not kind..not beautiful..not smart , not caring ...I would still feel the same...even just the word malayalam excites me more than a good biryani...u are the poetry that pushed me towards understanding and loving poetry... wish I was a poet...would have  admired more poetically....U are actually one of my nexus point.. important person and u are very important to me more than u know.... I wish I could let people seee u the way I see u then they will know ..but in a selfish way I want to admire u more and love you more moreer and morest..the carless become carefull with you..youu are actually my favourite notification and you know there is so much I can write about you still...all the tress wont be sufficient.. you will always be my favouirte no matter the circumstances and ..always a phone call away..I like the way..you think...that mind of yours is seriously great art....I like the way you laugh..when you speak....the way u feel..its very cute.. ur jokes and it's very cute when u get angry,irritated..I feel bad when u get irritated but first thing that comes to mind is how cute she is and then only the other feeling kicks in..your overthinking actually tell how deep you care and feel....I never saw you agreeing but I actually saw how hard you work...all your presentations, thesis. They dont happen lightly..you deserve more credit than you know...you have almost all the things the mixture of all.... but little more quantity with brains and beauty..also whenever you think you are too much of anything just remember.. you are not... and I am not gonna give up on you..I will remind you always...you are worth the world. no efforts in the world can represent you... all the efforts are just a token of how much wondeful you are...so dont think people are giving efforts..ofcourse they will show..u are that much of a remarkable person u dont owe them..atleast with me it is like that...alll the efforts doesnt matter as much as that small smirk on your face matters.. it means so much to me.. ukk I love knowing the real you...I dont know how they named it as god's own country..clearly it is goddess own country.... indeed it is with you in it..to be frank you are very few people I know ,who cannot be defined into a single definition... your stories, your versions cannot belong to a single definition..you are like the ocean itself...full of life, mysteries.. so many seasons to go through... constellations change to....you are like a bird.. always unfolding like each feather and I intend to catch each feather along the way..because I don't want to know just the versions of you that are easy to understand.....you dont realise it but I learnt a lot from you..... even I understood and started hating arjun reddy :) except that climax though ..you are the person who genuinely feel for others and can be happy for them...even when you are facing hardships....but just remember I see your feet and will takecare when u r running and everyone sees you near finishing line..Even if someday you became completely different from everything I admire about you.. I think I'd still choose your friendship. Somehow, even your name has become special to me. There is a beautiful soul behind  that overthinking of yours and the inside you..which you hide.... is actually the rarest love that people doesn't get usually you know..above all the one I admire most is the unfiltered version of you..where u being you and dont give a damn about the world..I dont know how to say all of this without it sounding too big..sorry if it is too long and emotional..There are soo many things I can still tell..I planned to send a written letter but since you are at home..I thought this would be better and I want to end with one wish..I hope u win all the silent battles no one knows about and have a life u dreamed and best for you...ngl it maybe going to be hard from here onwards..but you are not alone.. seeing you happpy successful is also in my list....Manifesting you get everything you wish for in the coming years..... Till we meet again...</p><p class="salutation">Always, with love ♡</p><p class="salutation">AA</p></div><div class="actions letter-actions"><button class="button" id="letterNext" data-next="8" hidden> →</button></div></section>
+<section class="card" id="page8" hidden aria-labelledby="title8"><div class="eyebrow">Charm</div><span class="spell-icon" aria-hidden="true">✦</span><h2 id="title8" tabindex="-1">If I cast<br><em>a Patronus.…</em></h2><p>You know what mine would be?<br>Something that feels a lot like home.</p><div class="actions"><button class="button" id="castBtn">Expecto Patronum ✧</button></div><p class="spell-status" id="spellStatus" role="status"></p></section>
+<nav class="nav" aria-label="Journey navigation"><button class="back" id="backBtn" disabled>← Back</button></nav>
+</div></main><footer>Some people make the universe feel a little less infinite.</footer>
+<section class="finale" id="finale" hidden aria-label="A final message"><div class="final-copy"><div class="eyebrow">It's always been you</div><h2 id="finalTitle" tabindex="-1">my favourite MONKEY</h2></div><img class="final-photo" id="patronus" src="uni.jpg" alt="My happiest thought"><div class="final-copy"><p>My favourite person. My kind of magic.</p><button class="button" id="replayBtn">From the beginning ↺</button></div></section>
+<canvas id="spellCanvas" aria-hidden="true" hidden></canvas><div id="spellMoon" aria-hidden="true" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const chapters=['> You don\'t need  vibe...YOU are VIBE','> Born Beauty','> Wonderful person she is','> sure this time','> magical beings passes before when something divine appears','> deep as ocean..talks beautifully','> Beautiful soul','My happiest thought'];
+const originalLetterIntro=$('letterIntro').textContent;
+let current=1,letterOpened=false,casting=false,timers=[],flight=null;
+const delay=(fn,ms)=>{const id=setTimeout(fn,reduced?0:ms);timers.push(id);return id};
+function clearPending(){stopSpellEffects();timers.forEach(clearTimeout);timers=[];if(flight){flight.cancel();flight=null}}
+for(let i=0;i<150;i++){const s=document.createElement('i');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--size:${1+Math.random()*2}px;--twinkle:${2.5+Math.random()*4}s;animation-delay:-${Math.random()*8}s`;document.querySelector('.sky').append(s)}
+function showPage(n){
+ if(n<1||n>8)return;clearPending();casting=false;$('castBtn').disabled=false;$('spellStatus').textContent='Magic';
+ document.body.classList.toggle('eyes-magic',n===6&&$('eyeReveal').getAttribute('aria-expanded')==='true');
+ current=n;window.dispatchEvent(new CustomEvent('journey-page',{detail:n}));document.querySelectorAll('.card').forEach((p,i)=>p.hidden=i!==n-1);
+ $('chapter').textContent=chapters[n-1];$('backBtn').disabled=n===1;
+ if(letterOpened){$('letter').hidden=false;$('letterNext').hidden=false;$('heart').classList.remove('drawing');$('heart').classList.add('pumping')}
+ $('title'+n).focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
+}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>showPage(Number(b.dataset.next))));
+$('backBtn').addEventListener('click',()=>showPage(current-1));
+let noCount=0;
+$('noBtn').addEventListener('click',()=>{const area=$('choices'),b=$('noBtn');b.style.position='absolute';const maxX=Math.max(0,area.clientWidth-b.offsetWidth),maxY=Math.max(0,area.clientHeight-b.offsetHeight);b.style.left=Math.random()*maxX+'px';b.style.top=maxY+'px';$('noHint').textContent=++noCount>2?'Take your time. The yes is here whenever you are.':'That little button has a mind of its own ♡'});
+window.addEventListener('resize',()=>{const b=$('noBtn');if(b.style.position==='absolute'){b.style.left=Math.min(parseFloat(b.style.left)||0,Math.max(0,$('choices').clientWidth-b.offsetWidth))+'px'}});
+function revealEyes(){if($('eyeReveal').getAttribute('aria-expanded')==='true')return;$('eyeReveal').setAttribute('aria-expanded','true');$('eyePrompt').hidden=true;$('eyeResult').hidden=false;document.body.classList.add('eyes-magic');burst($('eyeReveal'))}
+$('eyeReveal').addEventListener('click',revealEyes);
+$('herEyes').addEventListener('load',()=>{$('herEyes').hidden=false;$('eyePlaceholder').hidden=true});
+if($('herEyes').complete&&$('herEyes').naturalWidth){$('herEyes').hidden=false;$('eyePlaceholder').hidden=true}
+function burst(el){if(reduced)return;const r=el.getBoundingClientRect();for(let i=0;i<24;i++){const p=document.createElement('i');p.className='particle';p.style.left=r.left+r.width/2+'px';p.style.top=r.top+r.height/2+'px';document.body.append(p);const a=i*Math.PI/12;const anim=p.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*140}px,${Math.sin(a)*100}px)`,opacity:0}],{duration:1100,easing:'ease-out'});anim.onfinish=()=>p.remove()}}
+$('readBtn').addEventListener('click',()=>{if(letterOpened)return;letterOpened=true;$('readBtn').setAttribute('aria-expanded','true');$('readBtn').hidden=true;$('heartWrap').hidden=false;$('heart').classList.add('drawing');$('letterIntro').textContent='A little piece of my heart, in words.';burst($('heart'));delay(()=>{$('heart').classList.remove('drawing');$('heart').classList.add('pumping');$('letter').hidden=false;$('letterNext').hidden=false;$('letter').focus({preventScroll:true})},1000)});
+
+// Four reusable unicorns continuously cross behind the cards.
+for(let i=0;i<4;i++){
+ const rider=document.createElement('div');rider.className='unicorn-flight'+(i%2?' reverse':'');
+ rider.style.cssText='--lane:'+([18,42,73,88][i])+'%;--travel:'+(24+i*4)+'s;--start:-'+(i*8+4)+'s';
+ const image=document.createElement('img');image.src='unicorn.png';image.alt='';rider.append(image);document.querySelector('.sky').append(rider);
+}
+let spellFrame=0,spellParticles=[],spellStarted=0,spellOrigin={x:0,y:0};
+const spellCanvas=$('spellCanvas'),spellContext=spellCanvas.getContext('2d');
+function sizeSpellCanvas(){const dpr=Math.min(devicePixelRatio||1,2);spellCanvas.width=innerWidth*dpr;spellCanvas.height=innerHeight*dpr;spellContext.setTransform(dpr,0,0,dpr,0,0)}
+function stopSpellEffects(){cancelAnimationFrame(spellFrame);spellFrame=0;spellParticles=[];spellCanvas.hidden=true;$('spellMoon').hidden=true;document.body.classList.remove('spell-scene');document.querySelector('main').inert=false;document.querySelector('header').inert=false;document.querySelector('footer').inert=false}
+window.addEventListener('resize',()=>{if(!spellCanvas.hidden)sizeSpellCanvas()});
+function beginSpellEffects(){
+ const moon=$('moon').getBoundingClientRect();spellOrigin={x:moon.left+moon.width/2,y:moon.top+moon.height/2};
+ $('spellMoon').style.cssText='left:'+moon.left+'px;top:'+moon.top+'px;width:'+moon.width+'px;height:'+moon.height+'px';$('spellMoon').hidden=false;
+ if(reduced||!spellContext)return;
+ sizeSpellCanvas();spellCanvas.hidden=false;spellStarted=performance.now();let last=spellStarted;
+ function draw(now){
+  const elapsed=now-spellStarted,dt=Math.min((now-last)/16.667,2);last=now;
+  spellContext.clearRect(0,0,innerWidth,innerHeight);
+  const target=$('patronus').getBoundingClientRect();
+  const flying=elapsed>1300&&!$('finale').hidden;
+  const x=flying?target.left+target.width/2:spellOrigin.x,y=flying?target.top+target.height/2:spellOrigin.y;
+  const remaining=Math.max(0,1-elapsed/11000);
+  if(elapsed<8500)for(let j=0;j<3;j++){
+   const angle=Math.random()*Math.PI*2,speed=.6+Math.random()*2.2;
+   spellParticles.push({x:x+(Math.random()-.5)*24,y:y+(Math.random()-.5)*24,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-0.4,life:1,r:1+Math.random()*2});
+  }
+  spellContext.globalCompositeOperation='lighter';
+  const glow=spellContext.createRadialGradient(x,y,0,x,y,150);glow.addColorStop(0,'rgba(200,245,255,'+(.15*remaining)+')');glow.addColorStop(1,'rgba(85,170,255,0)');spellContext.fillStyle=glow;spellContext.fillRect(x-150,y-150,300,300);
+  // Expanding silver-blue rings bloom from the moon after charging.
+  if(elapsed>850&&elapsed<4500){for(let ring=0;ring<3;ring++){const progress=(elapsed-850-ring*350)/3000;if(progress<=0||progress>=1)continue;spellContext.beginPath();spellContext.ellipse(spellOrigin.x,spellOrigin.y,20+progress*innerWidth,20+progress*innerHeight*.8,-.25,0,Math.PI*2);spellContext.strokeStyle='rgba(164,232,255,'+((1-progress)*.35)+')';spellContext.lineWidth=2*(1-progress);spellContext.stroke()}}
+  for(const p of spellParticles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=.009*dt;spellContext.beginPath();spellContext.arc(p.x,p.y,p.r,0,Math.PI*2);spellContext.fillStyle='rgba(190,241,255,'+Math.max(0,p.life*.7)+')';spellContext.fill()}
+  spellParticles=spellParticles.filter(p=>p.life>0);spellContext.globalCompositeOperation='source-over';
+  if(elapsed<11000||spellParticles.length)spellFrame=requestAnimationFrame(draw);else{spellCanvas.hidden=true;spellFrame=0}
+ }
+ spellFrame=requestAnimationFrame(draw);
+}
+$('castBtn').addEventListener('click',()=>{
+ if(casting||current!==8)return;casting=true;$('castBtn').disabled=true;$('spellStatus').textContent='Let your happiest thought become light…';
+ beginSpellEffects();
+ delay(()=>{
+  document.body.classList.add('spell-scene');document.querySelector('main').inert=true;document.querySelector('header').inert=true;document.querySelector('footer').inert=true;
+  $('finale').hidden=false;$('replayBtn').disabled=true;
+  const target=$('patronus').getBoundingClientRect(),dx=spellOrigin.x-(target.left+target.width/2),dy=spellOrigin.y-(target.top+target.height/2);
+  if(!reduced)flight=$('patronus').animate([
+   {transform:'translate('+dx+'px,'+dy+'px) scale(.025)',opacity:0,filter:'brightness(3) saturate(.2) drop-shadow(0 0 35px #a8eeff)'},
+   {offset:.18,opacity:.85,filter:'brightness(2) saturate(.3) drop-shadow(0 0 50px #a8eeff)'},
+   {transform:'translate(0,0) scale(1)',opacity:1,filter:'brightness(1) saturate(1) drop-shadow(0 0 28px #94dcff)'}
+  ],{duration:5200,easing:'cubic-bezier(.22,.65,.25,1)',fill:'both'});
+  delay(()=>{$('finale').classList.add('ready');$('replayBtn').disabled=false;$('finalTitle').focus({preventScroll:true})},5200);
+ },1300);
+});
+$('replayBtn').addEventListener('click',()=>{clearPending();$('finale').hidden=true;$('finale').classList.remove('ready');document.querySelector('main').inert=false;letterOpened=false;$('letter').hidden=true;$('letterNext').hidden=true;$('heartWrap').hidden=true;$('heart').className.baseVal='heart';$('readBtn').hidden=false;$('readBtn').setAttribute('aria-expanded','false');$('letterIntro').textContent=originalLetterIntro;$('letter').scrollTop=0;$('eyeReveal').setAttribute('aria-expanded','false');$('eyePrompt').hidden=false;$('eyeResult').hidden=true;$('noBtn').removeAttribute('style');noCount=0;$('noHint').textContent='....';showPage(1)});
+</script>
+
+<dialog id="mobileWelcome" aria-labelledby="mobileWelcomeTitle" aria-describedby="mobileWelcomeMessage">
+<div class="symbol" aria-hidden="true">✧</div>
+<div class="eyebrow">A little request before we begin</div>
+<h2 id="mobileWelcomeTitle">Open this on<br><em>laptop</em></h2>
+<p id="mobileWelcomeMessage">Don't see it here just yet ♡<br>looks best on a laptop or desktop. Open it there for the full experience.</p>
+<p class="small">If u still insist</p>
+<button type="button" class="button" id="mobileContinue" autofocus>go on-></button>
+</dialog>
+<script>
+(()=>{
+ const welcome=document.getElementById('mobileWelcome');
+ const mobileScreen=matchMedia('(max-width: 767px), (pointer: coarse) and (max-width: 1024px)');
+ let dismissed=false;
+ function closeWelcome(){dismissed=true;welcome.close();document.documentElement.classList.remove('mobile-welcome-open');document.getElementById('title1').focus({preventScroll:true})}
+ function updateWelcome(){
+  if(mobileScreen.matches&&!dismissed){if(!welcome.open)welcome.showModal();document.documentElement.classList.add('mobile-welcome-open')}
+  else if(welcome.open){welcome.close();document.documentElement.classList.remove('mobile-welcome-open')}
+ }
+ document.getElementById('mobileContinue').addEventListener('click',closeWelcome);
+ welcome.addEventListener('cancel',event=>{event.preventDefault();closeWelcome()});
+ mobileScreen.addEventListener('change',updateWelcome);
+ updateWelcome();
+})();
+</script>
+
+<audio id="pageMusic" preload="none" loop></audio>
+
+<script>
+(()=>{
+ const audio=document.getElementById('pageMusic');
+ let page=1,attempt=0,waiting=false;
+ audio.volume=.45;
+ async function playPage(){
+  const request=++attempt,file='song'+page+'.mp3';
+  if(audio.getAttribute('src')!==file){audio.pause();audio.src=file}
+  try{await audio.play();if(request===attempt)waiting=false}
+  catch(error){if(request===attempt)waiting=error.name==='NotAllowedError'}
+ }
+ window.addEventListener('journey-page',event=>{page=event.detail;waiting=false;playPage()});
+ document.addEventListener('click',()=>{if(waiting)playPage()});
+ document.addEventListener('keydown',event=>{if(waiting&&(event.key==='Enter'||event.key===' '))playPage()});
+ playPage();
+})();
+</script>
+
+<div class="flower-fall" id="flowerFall" aria-hidden="true"></div>
+<script>
+(()=>{
+const flowerShapes=[
+ '<svg viewBox="0 0 40 40"><path d="M8 7C31-4 43 16 26 34C12 43 1 23 8 7Z" fill="#d95171"/><path d="M9 9Q30 13 26 33Q17 20 9 9Z" fill="#ef8da5"/><path d="M10 9Q18 22 25 32" fill="none" stroke="#b63d64" stroke-width="1"/></svg>',
+ '<svg viewBox="0 0 48 48"><g fill="#fff9ed" stroke="#e5ccb6" stroke-width=".7"><path d="M24 26Q7 9 19 2Q29 7 24 26Z"/><path d="M24 26Q28 1 40 8Q43 21 24 26Z"/><path d="M24 26Q44 16 46 31Q39 42 24 26Z"/><path d="M24 26Q38 39 25 46Q15 40 24 26Z"/><path d="M24 26Q12 45 3 32Q4 20 24 26Z"/><path d="M24 26Q0 21 6 9Q19 7 24 26Z"/></g><g stroke="#b89948" stroke-width="1.3"><path d="M24 27L18 16M24 27L29 14M24 27L34 23"/></g><g fill="#ce9b37"><circle cx="18" cy="16" r="2"/><circle cx="29" cy="14" r="2"/><circle cx="34" cy="23" r="2"/></g></svg>',
+ ...['#fffdf4','#ffda67'].map(color=>'<svg viewBox="0 0 40 40"><g fill="'+color+'" stroke="#dcbf8b" stroke-width=".5">'+Array.from({length:8},(_,j)=>'<ellipse cx="20" cy="10" rx="5" ry="9" transform="rotate('+j*45+' 20 20)"/>').join('')+'</g><circle cx="20" cy="20" r="5" fill="#d49b32"/></svg>')
+ ];
+ const layer=document.getElementById('flowerFall');let cleanup;
+ function clearFlowers(){clearTimeout(cleanup);layer.getAnimations({subtree:true}).forEach(animation=>animation.cancel());layer.replaceChildren()}
+ function flowers(){clearFlowers();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let i=0;i<360;i++){const petal=document.createElement('span');petal.className='flower-petal';petal.innerHTML=flowerShapes[i%flowerShapes.length];petal.style.cssText='--left:'+Math.random()*100+'%;--size:'+(16+Math.random()*13)+'px;--duration:'+(7+Math.random()*4)+'s;--delay:'+Math.random()*5+'s;--drift:'+(Math.random()*160-80)+'px;--spin:'+(Math.random()*300-150)+'deg';layer.append(petal)}
+  cleanup=setTimeout(clearFlowers,16500);
+ }
+ window.addEventListener('journey-page',event=>{if(event.detail===1)flowers();else clearFlowers()});
+ const welcome=document.getElementById('mobileWelcome');
+ if(welcome?.open)welcome.addEventListener('close',flowers,{once:true});else flowers();
+})();
+</script>
+</body></html>
